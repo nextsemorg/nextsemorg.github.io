@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>@nextsemorg — NextSem VBA Portfolio Index</title>
+<style>
+  body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#060c18; color:#f8fafc; padding:32px 16px; }
+  .wrap { max-width:920px; margin:0 auto; background:#0c1328; border:1px solid #1e293b; border-radius:24px; padding:28px; box-shadow:0 24px 60px rgba(0,0,0,0.45); }
+  .hero { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid #1e293b; padding-bottom:22px; margin-bottom:22px; }
+  .user { display:flex; align-items:center; gap:16px; }
+  .ring { padding:3px; border-radius:999px; background:linear-gradient(135deg,#fbbf24,#ec4899,#22d3ee); }
+  .avatar { width:72px; height:72px; border-radius:999px; object-fit:cover; display:block; background:#0f172a; border:3px solid #0c1328; }
+  .fallback { width:72px; height:72px; border-radius:999px; background:#0f172a; border:3px solid #0c1328; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:900; color:#34d399; }
+  .stat { background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.4); color:#34d399; padding:8px 16px; border-radius:999px; font-weight:800; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#94a3b8; padding:10px 12px; border-bottom:1px solid #1e293b; }
+  td { padding:12px; border-bottom:1px solid #1e293b; vertical-align:middle; }
+  .pill-ok { background:rgba(16,185,129,0.18); color:#34d399; border:1px solid rgba(16,185,129,0.4); padding:3px 10px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; }
+  .pill-wait { background:#1e293b; color:#94a3b8; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+  .btn { display:inline-block; background:#10b981; color:#052e16; text-decoration:none; padding:5px 11px; border-radius:8px; font-size:12px; font-weight:800; }
+  .btn-sec { display:inline-block; background:#1e293b; color:#e2e8f0; text-decoration:none; padding:5px 11px; border-radius:8px; font-size:12px; font-weight:700; margin-left:6px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="user">
+        <div class="ring">
+          <img class="avatar" src="https://avatars.githubusercontent.com/u/348693439?v=4" alt="@nextsemorg" />
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:800;color:#34d399;text-transform:uppercase;letter-spacing:0.08em;">NextSem VBA &amp; Macro Portfolio</div>
+          <h1 style="margin:4px 0 2px;font-size:24px;">@nextsemorg</h1>
+          <div style="font-size:13px;color:#94a3b8;">Verified LibreOffice Basic / VBA Progress Index</div>
+        </div>
+      </div>
+      <div class="stat">V6 • 6 / 6 Lessons Completed</div>
+    </div>
+    <table>
+      <thead><tr><th>Lesson</th><th>Topic</th><th>Status</th><th>Published Work</th></tr></thead>
+      <tbody>
+      <tr>
+        <td style="font-weight:800;color:#34d399;">L1</td>
+        <td><strong>What Does a Macro Do? (1 Click = 4 Steps)</strong><div style="font-size:12px;color:#94a3b8;">Concept</div></td>
+        <td><span class="pill-ok">✓ Completed</span></td>
+        <td><span style="color:#64748b;font-size:12px;">Concept / GUI</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:800;color:#34d399;">L2</td>
+        <td><strong>Record Without Writing Code</strong><div style="font-size:12px;color:#94a3b8;">GUI Recorder</div></td>
+        <td><span class="pill-ok">✓ Completed</span></td>
+        <td><span style="color:#64748b;font-size:12px;">Concept / GUI</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:800;color:#34d399;">L3</td>
+        <td><strong>Run Saved Macro in 1 Click</strong><div style="font-size:12px;color:#94a3b8;">Replay</div></td>
+        <td><span class="pill-ok">✓ Completed</span></td>
+        <td><span style="color:#64748b;font-size:12px;">Concept / GUI</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:800;color:#34d399;">L4</td>
+        <td><strong>Bind Keyboard Shortcut (Ctrl+Shift+H)</strong><div style="font-size:12px;color:#94a3b8;">Shortcut</div></td>
+        <td><span class="pill-ok">✓ Completed</span></td>
+        <td><span style="color:#64748b;font-size:12px;">Concept / GUI</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:800;color:#34d399;">L5</td>
+        <td><strong>Peek Inside Macro &amp; MsgBox</strong><div style="font-size:12px;color:#94a3b8;">Code + Push</div></td>
+        <td><span class="pill-ok">✓ Completed</span></td>
+        <td><a class="btn" href="./lesson-5/">Live Page ↗</a> <a class="btn-sec" href="https://github.com/nextsemorg/nextsemorg.github.io/blob/main/libre-vba/lesson-5/Macro.bas" target="_blank">Macro.bas</a></td>
+      </tr>
+      <tr>
+        <td style="font-weight:800;color:#34d399;">L6</td>
+        <td><strong>Variables (Dim) &amp; InputBox</strong><div style="font-size:12px;color:#94a3b8;">Code + Push</div></td>
+        <td><span class="pill-ok">✓ Completed</span></td>
+        <td><a class="btn" href="./lesson-6/">Live Page ↗</a> <a class="btn-sec" href="https://github.com/nextsemorg/nextsemorg.github.io/blob/main/libre-vba/lesson-6/Macro.bas" target="_blank">Macro.bas</a></td>
+      </tr></tbody>
+    </table>
+  </div>
+</body>
+</html>
