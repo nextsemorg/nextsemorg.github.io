@@ -1,0 +1,25 @@
+name: Build NextSem Windows EXE
+on:
+  push:
+    paths:
+      - 'libre-vba/lesson-*/App.cs'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile WinForms EXE
+        shell: cmd
+        run: |
+          C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /out:StudentCertificateApp.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll libre-vba/lesson-10/App.cs
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v10.0
+          name: "NextSem Lesson 10 Windows App (StudentCertificateApp.exe)"
+          files: StudentCertificateApp.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
