@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'libre-vba/lesson-*/App.cs'
+      - '.github/workflows/build-nextsem-exe.yml'
   workflow_dispatch:
 permissions:
   contents: write
