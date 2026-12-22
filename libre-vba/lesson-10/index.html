@@ -38,11 +38,30 @@ MsgBox "Great job"
     ' 4. Print final Certificate using MsgBox
 
 End Sub</code></pre>
-    <div class="out">MsgBox Output: Pass Great Job!</div>
+    <div class="out">MsgBox Output: VBA Track Completed by Student!</div>
     <div class="nav">
       <a class="nav-btn-pri" href="../">&#8592; Portfolio Index</a>
+      <a class="nav-btn" id="exeReleaseBtn" href="https://github.com/nextsemorg/nextsemorg.github.io/releases" target="_blank" rel="noopener">&#128190; Windows .exe Releases &#8599;</a>
       <a class="nav-btn" href="https://nextsem.online/libre/vba/">&#8592; Back to NextSem Lesson</a>
     </div>
   </div>
+  <script>
+    fetch("https://api.github.com/repos/nextsemorg/nextsemorg.github.io/releases")
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .then(function(list){
+        var btn = document.getElementById("exeReleaseBtn");
+        for (var i = 0; i < list.length; i++) {
+          var assets = list[i].assets || [];
+          for (var j = 0; j < assets.length; j++) {
+            if (/\.exe$/i.test(assets[j].name || "")) {
+              btn.href = assets[j].browser_download_url;
+              btn.textContent = "Download " + assets[j].name + " (.exe)";
+              return;
+            }
+          }
+        }
+      })
+      .catch(function(){});
+  </script>
 </body>
 </html>
