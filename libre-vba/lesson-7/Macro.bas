@@ -1,7 +1,6 @@
-REM  *****  BASIC  *****
 Sub CheckResult()
     Dim marks As Integer
-    marks = 72
+    marks = 95
     If marks >= 40 Then
         MsgBox "PASS! Great Job."
     Else
