@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>VBA Lesson 7: Smart Decisions (If ... Then ... Else) — @nextsemorg</title>
+<title>VBA Lesson 7: Smart Decisions (If ... Else) — @nextsemorg</title>
 <style>
   body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#0b0f17; color:#f8fafc; padding:32px 16px; }
   .wrap { max-width:780px; margin:0 auto; background:#111827; border:1px solid #1e293b; border-radius:20px; padding:28px; }
@@ -19,23 +19,45 @@
 <body>
   <div class="wrap">
     <span class="badge">NextSem VBA • Lesson 7 • @nextsemorg</span>
-    <h1>VBA Lesson 7: Smart Decisions (If ... Then ... Else)</h1>
-    <pre><code>REM  *****  BASIC  *****
-Sub CheckResult()
+    <h1>VBA Lesson 7: Smart Decisions (If ... Else)</h1>
+    <pre><code>Sub CheckResult()
     Dim marks As Integer
-    marks = 72
+    marks = 95
     If marks &gt;= 40 Then
         MsgBox "PASS! Great Job."
     Else
         MsgBox "Try Again!"
     End If
-End Sub
-</code></pre>
-    <div class="out">MsgBox Output: Marks 72: PASS! Great Job.</div>
+End Sub</code></pre>
+    <div class="out">MsgBox Output: PASS! Great Job.</div>
     <div class="nav">
       <a class="nav-btn-pri" href="../">&#8592; Portfolio Index</a>
+      <a class="nav-btn" id="exeReleaseBtn" href="https://github.com/nextsemorg/nextsemorg.github.io/releases" target="_blank" rel="noopener">&#128190; Windows .exe Releases &#8599;</a>
       <a class="nav-btn" href="https://nextsem.online/libre/vba/">&#8592; Back to NextSem Lesson</a>
     </div>
   </div>
+  <script>
+    fetch("https://api.github.com/repos/nextsemorg/nextsemorg.github.io/releases")
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .then(function(list){
+        var btn = document.getElementById("exeReleaseBtn");
+        var lessonTag = "v7.0";
+        var lessonNameRe = new RegExp("Lesson\\s+7\\b", "i");
+        for (var i = 0; i < list.length; i++) {
+          var rel = list[i];
+          var tagMatch = (rel.tag_name || "") === lessonTag || lessonNameRe.test(rel.name || "");
+          if (!tagMatch) continue;
+          var assets = rel.assets || [];
+          for (var j = 0; j < assets.length; j++) {
+            if (/\.exe$/i.test(assets[j].name || "")) {
+              btn.href = assets[j].browser_download_url;
+              btn.textContent = "Download " + assets[j].name + " (.exe)";
+              return;
+            }
+          }
+        }
+      })
+      .catch(function(){});
+  </script>
 </body>
 </html>
